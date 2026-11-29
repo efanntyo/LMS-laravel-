@@ -15,7 +15,7 @@ class SearchTests(unittest.TestCase):
             self.assertEqual(self.engine.search(query), [])
 
     def test_empty_corpora_rejected(self):
-        for corpus in [[], [{'id':'x','title':'','text':''}]]:
+        for corpus in [[], iter([]), [{'id':'x','title':'','text':''}]]:
             with self.assertRaises(ValueError):
                 LessonSearch(corpus)
 

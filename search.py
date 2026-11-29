@@ -10,9 +10,9 @@ def tokenize(text):
 
 class LessonSearch:
     def __init__(self, lessons):
-        if not lessons:
-            raise ValueError("Provide at least one lesson")
         self.lessons = list(lessons)
+        if not self.lessons:
+            raise ValueError("Provide at least one lesson")
         ids = [item['id'] for item in self.lessons]
         if len(set(ids)) != len(ids):
             raise ValueError("Lesson IDs must be unique")
