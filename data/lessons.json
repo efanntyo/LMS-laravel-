@@ -1,0 +1,27 @@
+[
+  {
+    "id": "python-errors",
+    "title": "Python exception handling",
+    "text": "Python try except handles exceptions. Validate empty input before processing a collection."
+  },
+  {
+    "id": "api-validation",
+    "title": "API request validation",
+    "text": "Validate request fields and return HTTP 400 for malformed input. Return HTTP 409 when booking capacity is exhausted."
+  },
+  {
+    "id": "rag-evaluation",
+    "title": "Retrieval evaluation",
+    "text": "Evaluate retrieval using labeled questions and source citations. Unknown queries should return no evidence."
+  },
+  {
+    "id": "database-transactions",
+    "title": "Database transactions",
+    "text": "Database transactions and constraints protect concurrent updates. Use atomic writes to avoid overbooking."
+  },
+  {
+    "id": "maintenance",
+    "title": "Maintenance simulation",
+    "text": "Compare repair queues using seeded synthetic failure events and different technician counts."
+  }
+]
