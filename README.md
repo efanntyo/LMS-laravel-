@@ -1,5 +1,7 @@
 # LMS Retrieval Lab
 
+[![Tests](https://github.com/efanntyo/LMS-laravel-/actions/workflows/tests.yml/badge.svg)](https://github.com/efanntyo/LMS-laravel-/actions/workflows/tests.yml)
+
 An offline Python lesson-search prototype: validate a corpus, rank lessons with BM25 and return the evidence with source IDs. It demonstrates the retrieval and evaluation portion of an AI-assisted LMS.
 
 ## Run
