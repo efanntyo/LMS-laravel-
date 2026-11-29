@@ -4,6 +4,33 @@
 
 An offline Python lesson-search prototype: validate a corpus, rank lessons with BM25 and return the evidence with source IDs. It demonstrates the retrieval and evaluation portion of an AI-assisted LMS.
 
+## Try the offline demo
+
+Git and Python 3.11+ are required. The only third-party runtime dependency is the pinned NumPy version. No API key is required.
+
+```bash
+git clone https://github.com/efanntyo/LMS-laravel-.git lms-retrieval-lab
+cd lms-retrieval-lab
+```
+
+On macOS/Linux:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python demo.py
+```
+
+On Windows PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe demo.py
+```
+
+The script checks two expected source IDs and one unmatched query, prints `checks_passed: true` and exits unsuccessfully if an expectation fails. [Actual generated output](examples/demo-output.json) · [Contribution map and design decisions](docs/ENGINEERING.md).
+
 ## Run
 
 Python 3.11+; tested locally with Python 3.12 and NumPy 2.3.5.

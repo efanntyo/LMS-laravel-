@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "checks_passed": true,
+  "cases": [
+    {
+      "query": "HTTP 409 capacity",
+      "top_lesson": "api-validation",
+      "citations": [
+        "lesson:api-validation"
+      ]
+    },
+    {
+      "query": "Python try except",
+      "top_lesson": "python-errors",
+      "citations": [
+        "lesson:python-errors"
+      ]
+    },
+    {
+      "query": "astronomy zebras",
+      "top_lesson": null,
+      "citations": []
+    }
+  ]
+}
