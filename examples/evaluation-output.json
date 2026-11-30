@@ -1,0 +1,231 @@
+{
+  "dataset_id": "synthetic-lessons-v1",
+  "counts": {
+    "total": 16,
+    "answerable": 11,
+    "unknown": 5
+  },
+  "macro_recall_at_k": {
+    "1": 0.8181818181818182,
+    "3": 0.9090909090909091
+  },
+  "unknown_abstention_rate": 0.6,
+  "cases": [
+    {
+      "id": "q01",
+      "query": "HTTP 409 capacity",
+      "relevant_ids": [
+        "api-validation"
+      ],
+      "retrieved_ids": [
+        "api-validation"
+      ],
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q02",
+      "query": "Python try except",
+      "relevant_ids": [
+        "python-errors"
+      ],
+      "retrieved_ids": [
+        "python-errors"
+      ],
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q03",
+      "query": "labeled questions source citations",
+      "relevant_ids": [
+        "rag-evaluation"
+      ],
+      "retrieved_ids": [
+        "rag-evaluation"
+      ],
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q04",
+      "query": "atomic writes concurrent updates",
+      "relevant_ids": [
+        "database-transactions"
+      ],
+      "retrieved_ids": [
+        "database-transactions"
+      ],
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q05",
+      "query": "seeded failure events technician",
+      "relevant_ids": [
+        "maintenance"
+      ],
+      "retrieved_ids": [
+        "maintenance"
+      ],
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q06",
+      "query": "malformed request fields",
+      "relevant_ids": [
+        "api-validation"
+      ],
+      "retrieved_ids": [
+        "api-validation"
+      ],
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q07",
+      "query": "protect booking capacity against concurrent updates",
+      "relevant_ids": [
+        "api-validation",
+        "database-transactions"
+      ],
+      "retrieved_ids": [
+        "database-transactions",
+        "api-validation"
+      ],
+      "recall_at_k": {
+        "1": 0.5,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q08",
+      "query": "validate empty input",
+      "relevant_ids": [
+        "python-errors",
+        "api-validation"
+      ],
+      "retrieved_ids": [
+        "python-errors",
+        "api-validation"
+      ],
+      "recall_at_k": {
+        "1": 0.5,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q09",
+      "query": "evaluate retrieval unknown queries",
+      "relevant_ids": [
+        "rag-evaluation"
+      ],
+      "retrieved_ids": [
+        "rag-evaluation"
+      ],
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q10",
+      "query": "repair queues different technician counts",
+      "relevant_ids": [
+        "maintenance"
+      ],
+      "retrieved_ids": [
+        "maintenance"
+      ],
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    {
+      "id": "q11",
+      "query": "prevent two customers reserving the last seat",
+      "relevant_ids": [
+        "api-validation",
+        "database-transactions"
+      ],
+      "retrieved_ids": [],
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "abstained": true
+    },
+    {
+      "id": "q12",
+      "query": "astronomy zebras",
+      "relevant_ids": [],
+      "retrieved_ids": [],
+      "recall_at_k": null,
+      "abstained": true
+    },
+    {
+      "id": "q13",
+      "query": "",
+      "relevant_ids": [],
+      "retrieved_ids": [],
+      "recall_at_k": null,
+      "abstained": true
+    },
+    {
+      "id": "q14",
+      "query": "???",
+      "relevant_ids": [],
+      "retrieved_ids": [],
+      "recall_at_k": null,
+      "abstained": true
+    },
+    {
+      "id": "q15",
+      "query": "Python metaclasses",
+      "relevant_ids": [],
+      "retrieved_ids": [
+        "python-errors"
+      ],
+      "recall_at_k": null,
+      "abstained": false
+    },
+    {
+      "id": "q16",
+      "query": "maintenance warranty pricing",
+      "relevant_ids": [],
+      "retrieved_ids": [
+        "maintenance"
+      ],
+      "recall_at_k": null,
+      "abstained": false
+    }
+  ],
+  "inputs_sha256": {
+    "corpus": "8f67caf318fbfde943f81d29819998213e9c13713adee920dd63f21fd1ec505c",
+    "dataset": "adcdfb1081e2e473a7bb012e5b6d6c726c2bf845c9de95205b6899a5e9fc53c2"
+  }
+}

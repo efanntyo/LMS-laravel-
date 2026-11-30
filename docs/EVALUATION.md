@@ -1,0 +1,57 @@
+# Synthetic retrieval evaluation
+
+## Scope and provenance
+
+Efanntyo authored `data/evaluation.json` on 30 November 2026 against the five bundled synthetic lessons. It contains 11 answerable cases and 5 negative cases, including blank/punctuation input, an unrelated topic and two out-of-scope questions with lexical overlap. Multi-source labels cover booking concurrency and input validation. No client material or external dataset is used; the new labels and evaluator are MIT licensed. The pinned Apache-2.0 BM25 implementation remains unchanged.
+
+This is a small development fixture designed with knowledge of the corpus, not a held-out benchmark. Exact-word questions make it easier than realistic user traffic. Labels represent the author's judgment; they are not independently reviewed. A label means the lesson is relevant evidence, not that it fully answers every word of the query.
+
+## Reproduce
+
+Follow the README environment setup (Python 3.11+, pinned NumPy 2.3.5), then run:
+
+```bash
+python -m unittest -v
+python demo.py
+python evaluate.py
+python evaluate.py --k 1 2 3
+```
+
+The default report matches `examples/evaluation-output.json`; CI checks exact equality. It includes corpus/dataset SHA-256 hashes and unrounded per-query metrics. Search code and vendored source are versioned by the Git commit; use that commit and `requirements.txt` together with the input hashes to reproduce the result. The local measurement used Python 3.12.14 and NumPy 2.3.5. No random number generator or network is used.
+
+Optional `--corpus` and `--dataset` accept alternative JSON files. Each case requires a unique nonempty ID, a string query and a list of distinct relevant lesson IDs. Unknown lesson IDs and invalid cutoffs fail before scoring. An empty label list marks a negative case; empty datasets fail. Missing metric groups are JSON `null`, never a fabricated perfect score.
+
+## Metric definitions
+
+For each answerable query, recall@k is the number of labeled relevant lessons retrieved in the first k results divided by the number of labeled relevant lessons. The aggregate is the unweighted mean across the 11 answerable queries. A two-source query retrieving one relevant lesson has recall 0.5. Retrieving nothing has recall 0. Negative queries are excluded from this denominator.
+
+Unknown-query abstention is the fraction of the 5 negative queries returning an empty list. It is measured separately; a nonempty result on a negative case is an evidence false positive under these labels. This is not generated-answer accuracy. Limit k is a maximum, so fewer than k candidates is valid.
+
+## Measured baseline and failure analysis
+
+| Measure | Default result |
+| --- | --- |
+| Macro recall@1 | 9/11 = 0.8181818… |
+| Macro recall@3 | 10/11 = 0.9090909… |
+| Negative-query abstention | 3/5 = 0.6 |
+
+- `q07` and `q08` each require two sources: recall@1 is 0.5 and recall@3 is 1.0.
+- `q11`, “prevent two customers reserving the last seat”, has no token overlap. Both relevant sources are missed. A lexical baseline cannot recognize these synonyms.
+- `q15`, “Python metaclasses”, returns the Python exceptions lesson. `q16`, “maintenance warranty pricing”, returns the maintenance lesson. Shared words do not establish answerability.
+- Three negatives abstain, including two invalid/empty inputs. The 60% rate must not be presented as robust out-of-domain detection.
+
+The evaluator reports these failures without modifying ranking or introducing a tuned score threshold. Ten unit tests pass: six existing search tests and four evaluation tests. Hand-ranked fixtures verify partial recall, macro averaging, separate denominators, absent-group behavior and invalid annotations independently of BM25.
+
+## Architecture and next experiment
+
+```mermaid
+flowchart TD
+  A["Synthetic lessons"] --> B["LessonSearch: validate and index"]
+  C["Labeled queries"] --> D["Evaluator: validate labels"]
+  B --> E["Retrieve stable lesson IDs"]
+  D --> E
+  E --> F["Per-case recall and abstention"]
+  F --> G["JSON report with input hashes"]
+```
+
+Next add independently judged held-out paraphrases, then compare a pinned embedding baseline on identical inputs. Keep relevance labels and negative cases fixed during comparison; report latency and dependency cost alongside quality. No embedding model, Laravel adapter or complete LMS is delivered by this milestone.

@@ -53,9 +53,29 @@ The pinned [rank_bm25](THIRD_PARTY_NOTICES.md) implementation is unchanged. The 
 
 This is a newly built portfolio demo, separate from the AI Strategy for LMS advisory engagement listed on [Freelancer](https://www.freelancer.com/u/efanntyo). Laravel application code remains unpublished. This repository does not currently contain a Laravel application, authentication, a database, an LLM or generated answers. Lexical matches are evidence candidates, not proof that a question is answerable.
 
+## Reproduce the labeled evaluation
+
+After installing the pinned dependency above, run:
+
+```bash
+python evaluate.py
+python evaluate.py --k 1 2 3
+```
+
+The default command emits per-query results, input SHA-256 hashes and aggregate metrics as JSON. [Committed output](examples/evaluation-output.json) · [Dataset, metric definitions and failure analysis](docs/EVALUATION.md).
+
+| Synthetic development set | Result |
+| --- | --- |
+| Answerable cases | 11 |
+| Unknown/invalid cases | 5 |
+| Macro recall@1 / recall@3 | 0.8182 / 0.9091 |
+| Unknown-query abstention | 3/5 (60%) |
+
+These are measurements on 16 hand-authored development cases against five synthetic lessons, not generalization evidence. Two out-of-scope questions still return lexical matches, and one semantic paraphrase misses all relevant lessons. No retrieval behavior was tuned to hide these failures.
+
 ## Next steps
 
-- Add a labeled evaluation dataset and report recall at k.
+- Expand the synthetic development set and add independently judged held-out questions.
 - Compare lexical retrieval with an embedding baseline.
 - Add a Laravel service adapter after defining the API contract.
 

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic-lessons-v1",
+  "provenance": "Hand-authored synthetic development cases by Efanntyo, 2026-11-30; relevance judged against the five bundled lessons. No client data. Not a held-out benchmark.",
+  "cases": [
+    {
+      "id": "q01",
+      "query": "HTTP 409 capacity",
+      "relevant_ids": [
+        "api-validation"
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "Python try except",
+      "relevant_ids": [
+        "python-errors"
+      ]
+    },
+    {
+      "id": "q03",
+      "query": "labeled questions source citations",
+      "relevant_ids": [
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "q04",
+      "query": "atomic writes concurrent updates",
+      "relevant_ids": [
+        "database-transactions"
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "seeded failure events technician",
+      "relevant_ids": [
+        "maintenance"
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "malformed request fields",
+      "relevant_ids": [
+        "api-validation"
+      ]
+    },
+    {
+      "id": "q07",
+      "query": "protect booking capacity against concurrent updates",
+      "relevant_ids": [
+        "api-validation",
+        "database-transactions"
+      ]
+    },
+    {
+      "id": "q08",
+      "query": "validate empty input",
+      "relevant_ids": [
+        "python-errors",
+        "api-validation"
+      ]
+    },
+    {
+      "id": "q09",
+      "query": "evaluate retrieval unknown queries",
+      "relevant_ids": [
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "repair queues different technician counts",
+      "relevant_ids": [
+        "maintenance"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "prevent two customers reserving the last seat",
+      "relevant_ids": [
+        "api-validation",
+        "database-transactions"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "astronomy zebras",
+      "relevant_ids": []
+    },
+    {
+      "id": "q13",
+      "query": "",
+      "relevant_ids": []
+    },
+    {
+      "id": "q14",
+      "query": "???",
+      "relevant_ids": []
+    },
+    {
+      "id": "q15",
+      "query": "Python metaclasses",
+      "relevant_ids": []
+    },
+    {
+      "id": "q16",
+      "query": "maintenance warranty pricing",
+      "relevant_ids": []
+    }
+  ]
+}
