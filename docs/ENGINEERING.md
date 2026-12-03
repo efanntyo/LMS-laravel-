@@ -29,3 +29,5 @@
 The labeled evaluation milestone is implemented; see [definitions and measured limitations](EVALUATION.md). Next: independently judged data and an embedding comparison. Laravel integration remains planned, not implemented.
 
 The [local HTTP adapter](HTTP_SERVICE.md) reuses LessonSearch without changing ranking, tokenization or evaluation labels. Four new HTTP tests and a real-process demo verify the transport boundary. It is a Python prototype for a future consumer, not an implemented Laravel integration or production web service.
+
+The HTTP walkthrough also checks health and three error contracts. Its request helper handles expected HTTP errors as inspectable JSON responses, while unexpected statuses still fail. Two fault-injection tests retain actual child processes/network requests and change only one returned payload, proving cleanup and absence of false success after early or late failures. The service implementation and retrieval snapshots remain unchanged.

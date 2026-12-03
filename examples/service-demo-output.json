@@ -15,5 +15,26 @@
       "abstained": true
     }
   ],
+  "health_checked": true,
+  "rejections": [
+    {
+      "path": "/search?query=x&limit=0",
+      "method": "GET",
+      "status": 400,
+      "error": "Query must be at most 1000 characters; limit must be 1 to 10"
+    },
+    {
+      "path": "/missing",
+      "method": "GET",
+      "status": 404,
+      "error": "Route not found"
+    },
+    {
+      "path": "/search",
+      "method": "POST",
+      "status": 405,
+      "error": "Use GET"
+    }
+  ],
   "service_stopped": true
 }

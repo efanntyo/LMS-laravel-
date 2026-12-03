@@ -10,7 +10,7 @@ Install the pinned dependency using the README virtual-environment instructions,
 python demo_service.py
 ```
 
-The walkthrough starts a real child-process service on an ephemeral loopback port from a different working directory, checks a known source/citation and an unmatched query, then terminates and waits for the process. Startup and request waits have timeouts. Expected output includes `checks_passed: true`, `api-validation` for the first query, an empty list for the second, and `service_stopped: true`. [Complete actual output](../examples/service-demo-output.json). It exits nonzero if startup or evidence checks fail.
+The walkthrough starts a real child-process service on an ephemeral loopback port from a different working directory. It checks health, a known source/citation, an unmatched query, invalid-limit rejection (400), unknown-route rejection (404), and POST rejection (405 with Allow: GET). It checks exact error payloads, then terminates and waits for the process. Startup and request waits have timeouts. Expected output includes `checks_passed: true`, `api-validation` for the first query, an empty list for the second, `health_checked: true`, rejection statuses [400,404,405] and `service_stopped: true`. [Complete actual output](../examples/service-demo-output.json). It exits nonzero if startup or any response check fails.
 
 To keep the service running manually:
 
@@ -41,6 +41,6 @@ Results retain `id`, `title`, `text`, `score` and `citation` from `LessonSearch`
 
 ## Validation and limits
 
-Four HTTP tests run a real loopback server and check query forwarding/encoding, limits and malformed contract requests, health/routing/methods, blank-input abstention, and failure-message redaction. The complete suite has 14 tests. CI also runs both demos and reproduces the original evaluation JSON exactly. Locally verified on Python 3.12.16/Linux and NumPy 2.3.5. Windows command syntax is documented but was not runtime-tested here.
+Four HTTP tests run a real loopback server and check query forwarding/encoding, limits and malformed contract requests, health/routing/methods, blank-input abstention, and failure-message redaction. Two additional walkthrough failure tests keep the real child process and HTTP requests, inject an incorrect health or late rejection payload, then verify an exception, no false-success output, stopped child and removed temporary directory. The complete suite has 16 tests. CI also runs both demos and reproduces the original evaluation JSON exactly. Locally verified on Python 3.12.16/Linux and NumPy 2.3.5. Windows command syntax is documented but was not runtime-tested here.
 
 The standard-library HTTP server is for local synthetic demos only. No TLS, authentication, browser UI, CORS policy, rate limiting, request isolation, deployment hardening or durable storage is implemented. Other unsupported HTTP methods retain standard-library behavior. Queries travel in URLs, so use no private text; the adapter itself suppresses access logging. No new client credentials or external service is required. A future Laravel consumer still needs its own authentication, transport and error-handling design; no Laravel integration is claimed.

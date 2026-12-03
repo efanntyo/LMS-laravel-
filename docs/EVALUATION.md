@@ -40,7 +40,7 @@ Unknown-query abstention is the fraction of the 5 negative queries returning an 
 - `q15`, “Python metaclasses”, returns the Python exceptions lesson. `q16`, “maintenance warranty pricing”, returns the maintenance lesson. Shared words do not establish answerability.
 - Three negatives abstain, including two invalid/empty inputs. The 60% rate must not be presented as robust out-of-domain detection.
 
-The evaluator reports these failures without modifying ranking or introducing a tuned score threshold. The evaluation milestone has ten tests: six search tests and four evaluation tests. Hand-ranked fixtures verify partial recall, macro averaging, separate denominators, absent-group behavior and invalid annotations independently of BM25. The later local HTTP adapter adds four transport tests (14 total); it preserves this evaluation snapshot and is documented separately in [the HTTP contract](HTTP_SERVICE.md).
+The evaluator reports these failures without modifying ranking or introducing a tuned score threshold. The evaluation milestone has ten tests: six search tests and four evaluation tests. Hand-ranked fixtures verify partial recall, macro averaging, separate denominators, absent-group behavior and invalid annotations independently of BM25. The later local HTTP adapter adds four transport tests and two walkthrough failure checks (16 total); it preserves this evaluation snapshot and is documented separately in [the HTTP contract](HTTP_SERVICE.md).
 
 ## Architecture and next experiment
 
