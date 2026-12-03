@@ -1,0 +1,19 @@
+{
+  "checks_passed": true,
+  "synthetic": true,
+  "cases": [
+    {
+      "query": "HTTP 409 capacity",
+      "ids": [
+        "api-validation"
+      ],
+      "abstained": false
+    },
+    {
+      "query": "astronomy zebras",
+      "ids": [],
+      "abstained": true
+    }
+  ],
+  "service_stopped": true
+}

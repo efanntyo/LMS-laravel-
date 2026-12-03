@@ -75,8 +75,10 @@ These are measurements on 16 hand-authored development cases against five synthe
 
 ## Next steps
 
+The retriever now has a [read-only localhost HTTP adapter](docs/HTTP_SERVICE.md). After environment setup, run `python demo_service.py` for an isolated real-process search/citation/abstention walkthrough, or `python service.py --port 8000` for manual GET requests. No LLM, external API key or Laravel runtime is involved. Four new HTTP tests bring the suite to 14; the labeled evaluation output is unchanged.
+
 - Expand the synthetic development set and add independently judged held-out questions.
 - Compare lexical retrieval with an embedding baseline.
-- Add a Laravel service adapter after defining the API contract.
+- Implement a Laravel consumer of the documented local retrieval contract after defining its authentication and deployment requirements.
 
 See [contribution guidelines](CONTRIBUTING.md) and [license notices](THIRD_PARTY_NOTICES.md).

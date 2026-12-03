@@ -5,6 +5,7 @@
 | BM25Okapi scoring | Unmodified rank_bm25 at the pinned commit in THIRD_PARTY_NOTICES.md | Used through an application wrapper; no claim to the ranking algorithm |
 | Corpus and query handling | New wrapper | Consistent normalization, empty corpus/vocabulary checks, duplicate ID checks and stable tie-breaking |
 | Evidence interface | New wrapper | Lesson IDs and explicit citations; no results when query tokens do not overlap the corpus |
+| Local HTTP contract | New standard-library adapter | Read-only loopback GET endpoints, bounded query/limit validation, generic retrieval errors and an isolated child-process walkthrough |
 | Evaluation | New synthetic labels and metric runner | Macro recall@k, per-query traces, unknown-query abstention, SHA-256 input hashes and hand-calculated metric tests |
 | Demonstration | New synthetic data and script | Self-checking known-answer and unknown-query examples |
 
@@ -26,3 +27,5 @@
 | Demo/regression checks | Compare known source IDs and verify empty results for an unmatched query |
 
 The labeled evaluation milestone is implemented; see [definitions and measured limitations](EVALUATION.md). Next: independently judged data and an embedding comparison. Laravel integration remains planned, not implemented.
+
+The [local HTTP adapter](HTTP_SERVICE.md) reuses LessonSearch without changing ranking, tokenization or evaluation labels. Four new HTTP tests and a real-process demo verify the transport boundary. It is a Python prototype for a future consumer, not an implemented Laravel integration or production web service.
