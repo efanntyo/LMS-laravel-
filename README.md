@@ -62,6 +62,8 @@ python evaluate.py
 python evaluate.py --k 1 2 3
 ```
 
+For a self-checking walkthrough, run `python demo_evaluation.py`. It executes the real evaluator from a temporary working directory, verifies the complete committed report, and displays two-source, semantic-miss and false-positive examples. [Walkthrough and negative control](docs/VERIFYING_EVALUATION.md).
+
 The default command emits per-query results, input SHA-256 hashes and aggregate metrics as JSON. [Committed output](examples/evaluation-output.json) · [Dataset, metric definitions and failure analysis](docs/EVALUATION.md).
 
 | Synthetic development set | Result |
@@ -77,7 +79,7 @@ These are measurements on 16 hand-authored development cases against five synthe
 
 ## Next steps
 
-The retriever now has a [read-only localhost HTTP adapter](docs/HTTP_SERVICE.md). After environment setup, run `python demo_service.py` for an isolated real-process health/search/citation/abstention and 400/404/405 rejection walkthrough, or `python service.py --port 8000` for manual GET requests. It verifies error payloads and stops its child process, including on failed checks. No LLM, external API key or Laravel runtime is involved. HTTP and walkthrough checks plus metric tests bring the suite to 19. Ranking and labels remain unchanged; the evaluation report now also includes precision@k and MRR@k.
+The retriever now has a [read-only localhost HTTP adapter](docs/HTTP_SERVICE.md). After environment setup, run `python demo_service.py` for an isolated real-process health/search/citation/abstention and 400/404/405 rejection walkthrough, or `python service.py --port 8000` for manual GET requests. It verifies error payloads and stops its child process, including on failed checks. No LLM, external API key or Laravel runtime is involved. HTTP and walkthrough checks plus metric and evaluation-walkthrough tests bring the suite to 22. Ranking and labels remain unchanged; the evaluation report now also includes precision@k and MRR@k.
 
 - Expand the synthetic development set and add independently judged held-out questions.
 - Compare lexical retrieval with an embedding baseline.

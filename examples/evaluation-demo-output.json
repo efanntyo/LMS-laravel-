@@ -1,0 +1,83 @@
+{
+  "dataset_id": "synthetic-lessons-v1",
+  "counts": {
+    "total": 16,
+    "answerable": 11,
+    "unknown": 5
+  },
+  "macro_recall_at_k": {
+    "1": 0.8181818181818182,
+    "3": 0.9090909090909091
+  },
+  "macro_precision_at_k": {
+    "1": 0.9090909090909091,
+    "3": 0.36363636363636365
+  },
+  "mean_reciprocal_rank_at_k": {
+    "1": 0.9090909090909091,
+    "3": 0.9090909090909091
+  },
+  "unknown_abstention_rate": 0.6,
+  "examples": {
+    "two_source_first_hit_is_not_completeness": {
+      "id": "q07",
+      "query": "protect booking capacity against concurrent updates",
+      "relevant_ids": [
+        "api-validation",
+        "database-transactions"
+      ],
+      "retrieved_ids": [
+        "database-transactions",
+        "api-validation"
+      ],
+      "recall_at_k": {
+        "1": 0.5,
+        "3": 1.0
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.6666666666666666
+      },
+      "reciprocal_rank_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "abstained": false
+    },
+    "semantic_miss": {
+      "id": "q11",
+      "query": "prevent two customers reserving the last seat",
+      "relevant_ids": [
+        "api-validation",
+        "database-transactions"
+      ],
+      "retrieved_ids": [],
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "precision_at_k": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "reciprocal_rank_at_k": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "abstained": true
+    },
+    "lexical_false_positive": {
+      "id": "q15",
+      "query": "Python metaclasses",
+      "relevant_ids": [],
+      "retrieved_ids": [
+        "python-errors"
+      ],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "reciprocal_rank_at_k": null,
+      "abstained": false
+    }
+  },
+  "checks_passed": true
+}

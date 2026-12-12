@@ -17,3 +17,7 @@ The same HTTP demo now verifies health and 400/404/405 rejection payloads, inclu
 ## 12 December 2026 — ranking-quality measurement
 
 Added per-case and macro precision@k and MRR@k to the development evaluator. Precision divides by requested k, so unfilled slots count against it; MRR stops at the first relevant source. Three hand-ranked metric tests bring the suite to 19. The regenerated report preserves earlier source order, hashes, recall and negative abstention. Ranking, upstream source, labels, corpus and transport remain unchanged. These are richer measurements, not a retrieval improvement or independently judged benchmark. See [definitions and measured limitations](EVALUATION.md).
+
+### Evening evaluation walkthrough
+
+Added `python demo_evaluation.py`: actual portable evaluator invocation, complete snapshot equality, compact two-source/miss/false-positive records and explicit failure controls. Three new real-process test methods bring the suite to 22. CI verifies the compact output; existing ranking, evaluator, labels and full evaluation snapshot remain unchanged. [Try it and its negative control](VERIFYING_EVALUATION.md).

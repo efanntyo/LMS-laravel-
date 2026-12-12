@@ -15,6 +15,7 @@ python -m unittest -v
 python demo.py
 python evaluate.py
 python evaluate.py --k 1 2 3
+python demo_evaluation.py
 ```
 
 The default report matches `examples/evaluation-output.json`; CI checks exact equality. It includes corpus/dataset SHA-256 hashes and unrounded per-query metrics. Search code and vendored source are versioned by the Git commit; use that commit and `requirements.txt` together with the input hashes to reproduce the result. The original recall measurement used Python 3.12.14; the additive metric report was reproduced on 12 December with Python 3.12.16 and NumPy 2.3.5. No random number generator or network is used.
@@ -62,3 +63,7 @@ flowchart TD
 ```
 
 Next add independently judged held-out paraphrases, then compare a pinned embedding baseline on identical inputs. Keep relevance labels and negative cases fixed during comparison; report latency and dependency cost alongside quality. No embedding model, Laravel adapter or complete LMS is delivered by this milestone.
+
+## Inspect the result in one command
+
+The [evaluation walkthrough](VERIFYING_EVALUATION.md) runs the real CLI outside the checkout working directory, verifies the full snapshot and prints three labeled examples without modifying inputs. Three real-process test methods bring the suite to 22, including corrupted aggregate/case/hash controls and evaluator failure without false success. It adds a demonstration, not new ranking or measurement results.

@@ -21,3 +21,7 @@ jobs:
         run: |
           python evaluate.py > /tmp/lms-evaluation.json
           diff -u examples/evaluation-output.json /tmp/lms-evaluation.json
+      - name: Verify the evaluation walkthrough
+        run: |
+          python demo_evaluation.py > /tmp/lms-evaluation-demo.json
+          diff -u examples/evaluation-demo-output.json /tmp/lms-evaluation-demo.json
