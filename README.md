@@ -69,13 +69,15 @@ The default command emits per-query results, input SHA-256 hashes and aggregate 
 | Answerable cases | 11 |
 | Unknown/invalid cases | 5 |
 | Macro recall@1 / recall@3 | 0.8182 / 0.9091 |
+| Macro precision@1 / precision@3 | 0.9091 / 0.3636 |
+| MRR@1 / MRR@3 | 0.9091 / 0.9091 |
 | Unknown-query abstention | 3/5 (60%) |
 
-These are measurements on 16 hand-authored development cases against five synthetic lessons, not generalization evidence. Two out-of-scope questions still return lexical matches, and one semantic paraphrase misses all relevant lessons. No retrieval behavior was tuned to hide these failures.
+These are measurements on 16 hand-authored development cases against five synthetic lessons, not generalization evidence. Two out-of-scope questions still return lexical matches, and one semantic paraphrase misses all relevant lessons. No retrieval behavior was tuned to hide these failures. Precision uses the requested k as denominator, so unfilled result positions lower precision@3; this is not evidence that every missing position contains an irrelevant result. MRR measures only the first relevant source and cannot establish multi-source completeness.
 
 ## Next steps
 
-The retriever now has a [read-only localhost HTTP adapter](docs/HTTP_SERVICE.md). After environment setup, run `python demo_service.py` for an isolated real-process health/search/citation/abstention and 400/404/405 rejection walkthrough, or `python service.py --port 8000` for manual GET requests. It verifies error payloads and stops its child process, including on failed checks. No LLM, external API key or Laravel runtime is involved. HTTP and walkthrough checks bring the suite to 16; the labeled evaluation output is unchanged.
+The retriever now has a [read-only localhost HTTP adapter](docs/HTTP_SERVICE.md). After environment setup, run `python demo_service.py` for an isolated real-process health/search/citation/abstention and 400/404/405 rejection walkthrough, or `python service.py --port 8000` for manual GET requests. It verifies error payloads and stops its child process, including on failed checks. No LLM, external API key or Laravel runtime is involved. HTTP and walkthrough checks plus metric tests bring the suite to 19. Ranking and labels remain unchanged; the evaluation report now also includes precision@k and MRR@k.
 
 - Expand the synthetic development set and add independently judged held-out questions.
 - Compare lexical retrieval with an embedding baseline.

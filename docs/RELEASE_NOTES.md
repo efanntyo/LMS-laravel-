@@ -13,3 +13,7 @@ Added loopback-only GET health/search endpoints, a documented query/limit and er
 ### Evening walkthrough extension
 
 The same HTTP demo now verifies health and 400/404/405 rejection payloads, including Allow: GET, before reporting success. Two fault-injection checks prove that early health and late rejection mismatches still stop the real child process, remove its temporary working directory and print no false success. The suite now contains 16 tests. Existing retrieval/evaluation logic and service endpoints are unchanged; this extends the runnable demonstration rather than claiming a new application release.
+
+## 12 December 2026 — ranking-quality measurement
+
+Added per-case and macro precision@k and MRR@k to the development evaluator. Precision divides by requested k, so unfilled slots count against it; MRR stops at the first relevant source. Three hand-ranked metric tests bring the suite to 19. The regenerated report preserves earlier source order, hashes, recall and negative abstention. Ranking, upstream source, labels, corpus and transport remain unchanged. These are richer measurements, not a retrieval improvement or independently judged benchmark. See [definitions and measured limitations](EVALUATION.md).

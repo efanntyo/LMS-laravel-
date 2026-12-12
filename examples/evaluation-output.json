@@ -9,6 +9,14 @@
     "1": 0.8181818181818182,
     "3": 0.9090909090909091
   },
+  "macro_precision_at_k": {
+    "1": 0.9090909090909091,
+    "3": 0.36363636363636365
+  },
+  "mean_reciprocal_rank_at_k": {
+    "1": 0.9090909090909091,
+    "3": 0.9090909090909091
+  },
   "unknown_abstention_rate": 0.6,
   "cases": [
     {
@@ -21,6 +29,14 @@
         "api-validation"
       ],
       "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.3333333333333333
+      },
+      "reciprocal_rank_at_k": {
         "1": 1.0,
         "3": 1.0
       },
@@ -39,6 +55,14 @@
         "1": 1.0,
         "3": 1.0
       },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.3333333333333333
+      },
+      "reciprocal_rank_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
       "abstained": false
     },
     {
@@ -51,6 +75,14 @@
         "rag-evaluation"
       ],
       "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.3333333333333333
+      },
+      "reciprocal_rank_at_k": {
         "1": 1.0,
         "3": 1.0
       },
@@ -69,6 +101,14 @@
         "1": 1.0,
         "3": 1.0
       },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.3333333333333333
+      },
+      "reciprocal_rank_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
       "abstained": false
     },
     {
@@ -84,6 +124,14 @@
         "1": 1.0,
         "3": 1.0
       },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.3333333333333333
+      },
+      "reciprocal_rank_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
       "abstained": false
     },
     {
@@ -96,6 +144,14 @@
         "api-validation"
       ],
       "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.3333333333333333
+      },
+      "reciprocal_rank_at_k": {
         "1": 1.0,
         "3": 1.0
       },
@@ -116,6 +172,14 @@
         "1": 0.5,
         "3": 1.0
       },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.6666666666666666
+      },
+      "reciprocal_rank_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
       "abstained": false
     },
     {
@@ -133,6 +197,14 @@
         "1": 0.5,
         "3": 1.0
       },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.6666666666666666
+      },
+      "reciprocal_rank_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
       "abstained": false
     },
     {
@@ -145,6 +217,14 @@
         "rag-evaluation"
       ],
       "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.3333333333333333
+      },
+      "reciprocal_rank_at_k": {
         "1": 1.0,
         "3": 1.0
       },
@@ -163,6 +243,14 @@
         "1": 1.0,
         "3": 1.0
       },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.3333333333333333
+      },
+      "reciprocal_rank_at_k": {
+        "1": 1.0,
+        "3": 1.0
+      },
       "abstained": false
     },
     {
@@ -177,6 +265,14 @@
         "1": 0.0,
         "3": 0.0
       },
+      "precision_at_k": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "reciprocal_rank_at_k": {
+        "1": 0.0,
+        "3": 0.0
+      },
       "abstained": true
     },
     {
@@ -185,6 +281,8 @@
       "relevant_ids": [],
       "retrieved_ids": [],
       "recall_at_k": null,
+      "precision_at_k": null,
+      "reciprocal_rank_at_k": null,
       "abstained": true
     },
     {
@@ -193,6 +291,8 @@
       "relevant_ids": [],
       "retrieved_ids": [],
       "recall_at_k": null,
+      "precision_at_k": null,
+      "reciprocal_rank_at_k": null,
       "abstained": true
     },
     {
@@ -201,6 +301,8 @@
       "relevant_ids": [],
       "retrieved_ids": [],
       "recall_at_k": null,
+      "precision_at_k": null,
+      "reciprocal_rank_at_k": null,
       "abstained": true
     },
     {
@@ -211,6 +313,8 @@
         "python-errors"
       ],
       "recall_at_k": null,
+      "precision_at_k": null,
+      "reciprocal_rank_at_k": null,
       "abstained": false
     },
     {
@@ -221,6 +325,8 @@
         "maintenance"
       ],
       "recall_at_k": null,
+      "precision_at_k": null,
+      "reciprocal_rank_at_k": null,
       "abstained": false
     }
   ],

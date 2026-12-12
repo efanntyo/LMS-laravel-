@@ -6,7 +6,7 @@
 | Corpus and query handling | New wrapper | Consistent normalization, empty corpus/vocabulary checks, duplicate ID checks and stable tie-breaking |
 | Evidence interface | New wrapper | Lesson IDs and explicit citations; no results when query tokens do not overlap the corpus |
 | Local HTTP contract | New standard-library adapter | Read-only loopback GET endpoints, bounded query/limit validation, generic retrieval errors and an isolated child-process walkthrough |
-| Evaluation | New synthetic labels and metric runner | Macro recall@k, per-query traces, unknown-query abstention, SHA-256 input hashes and hand-calculated metric tests |
+| Evaluation | New synthetic labels and metric runner | Macro recall/precision/MRR@k with explicit denominators, per-query traces, unknown-query abstention, SHA-256 input hashes and hand-calculated metric tests |
 | Demonstration | New synthetic data and script | Self-checking known-answer and unknown-query examples |
 
 ## Why these choices

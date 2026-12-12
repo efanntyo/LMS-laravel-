@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def evaluate(engine, dataset, ks=(1, 3)):
-    """Macro recall on answerable cases; abstention on separately labeled negatives."""
+    """Macro recall/precision/MRR on answerable cases; separate negative abstention."""
     if not ks or any(type(k) is not int or k < 1 for k in ks) or len(set(ks)) != len(ks):
         raise ValueError('ks must contain distinct positive integers')
     if dataset.get('schema_version') != 1:
@@ -40,6 +40,12 @@ def evaluate(engine, dataset, ks=(1, 3)):
             'relevant_ids': case['relevant_ids'], 'retrieved_ids': retrieved,
             'recall_at_k': {str(k): len(relevant.intersection(retrieved[:k])) / len(relevant)
                             for k in ks} if relevant else None,
+            'precision_at_k': {str(k): len(relevant.intersection(retrieved[:k])) / k
+                               for k in ks} if relevant else None,
+            'reciprocal_rank_at_k': {
+                str(k): next((1 / rank for rank, source_id in enumerate(retrieved[:k], 1)
+                              if source_id in relevant), 0.0) for k in ks
+            } if relevant else None,
             'abstained': not retrieved,
         })
     answerable = [row for row in rows if row['relevant_ids']]
@@ -49,6 +55,12 @@ def evaluate(engine, dataset, ks=(1, 3)):
         'counts': {'total': len(rows), 'answerable': len(answerable), 'unknown': len(unknown)},
         'macro_recall_at_k': {str(k): sum(r['recall_at_k'][str(k)] for r in answerable) / len(answerable)
                               if answerable else None for k in ks},
+        'macro_precision_at_k': {
+            str(k): sum(r['precision_at_k'][str(k)] for r in answerable) / len(answerable)
+            if answerable else None for k in ks},
+        'mean_reciprocal_rank_at_k': {
+            str(k): sum(r['reciprocal_rank_at_k'][str(k)] for r in answerable) / len(answerable)
+            if answerable else None for k in ks},
         'unknown_abstention_rate': sum(r['abstained'] for r in unknown) / len(unknown) if unknown else None,
         'cases': rows,
     }
