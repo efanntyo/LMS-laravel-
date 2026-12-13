@@ -1,5 +1,10 @@
 import copy
 import unittest
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 from evaluate import evaluate
 
 
@@ -69,6 +74,55 @@ class EvaluationTests(unittest.TestCase):
                     dict(original, cases=original['cases'] * 2)]:
             with self.assertRaises(ValueError):
                 evaluate(FixedSearch(), bad)
+
+    def test_dataset_object_schema_type_and_identity_rejected(self):
+        original = dataset([('multi', ['a'])])
+        invalid = [None, [], 'dataset', 1, True,
+                   dict(original, schema_version=True), dict(original, schema_version=1.0),
+                   dict(original, schema_version='1')]
+        for value in [None, '', '   ', 0, True, [], {}]:
+            invalid.append(dict(original, dataset_id=value))
+        missing = copy.deepcopy(original); del missing['dataset_id']; invalid.append(missing)
+        for bad in invalid:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                evaluate(FixedSearch(), bad)
+
+    def test_cases_must_be_nonempty_list_of_objects(self):
+        original = dataset([('multi', ['a'])])
+        for cases in [None, [], {}, 'cases', 1, True, (original['cases'][0],),
+                      [None], [[]], [42], ['case']]:
+            with self.subTest(cases=cases), self.assertRaises(ValueError):
+                evaluate(FixedSearch(), dict(original, cases=cases))
+
+    def test_all_metadata_and_late_cases_fail_before_search(self):
+        class Spy(FixedSearch):
+            def search(self, query, limit=3):
+                raise AssertionError('search must not run for malformed datasets')
+        original = dataset([('multi', ['a'])])
+        for bad in [dict(original, dataset_id=None),
+                    dict(original, cases=original['cases'] + [42]),
+                    dict(original, cases=original['cases'] + [{'id': 'later', 'query': 'x', 'relevant_ids': ['missing']}])]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                evaluate(Spy(), bad)
+        # A valid metadata string is retained, not silently normalized.
+        valid = evaluate(FixedSearch(), dict(original, dataset_id='  valid  '))
+        self.assertEqual(valid['dataset_id'], '  valid  ')
+
+    def test_real_cli_invalid_datasets_have_nonzero_exit_and_no_report(self):
+        root = Path(__file__).resolve().parent
+        base = json.loads((root / 'data/evaluation.json').read_text())
+        missing = copy.deepcopy(base); del missing['dataset_id']
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'invalid.json'
+            for bad in [[], dict(base, schema_version=True), dict(base, schema_version=1.0), missing,
+                        dict(base, cases=[None])]:
+                with self.subTest(bad=bad):
+                    path.write_text(json.dumps(bad))
+                    result = subprocess.run([sys.executable, str(root / 'evaluate.py'), '--dataset', str(path)],
+                                            cwd=directory, text=True, capture_output=True, timeout=30)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, '')
+                    self.assertIn('ValueError', result.stderr)
 
     def test_invalid_cutoffs_rejected(self):
         for ks in [(), (True,), (0,), (1, 1), (1.5,)]:

@@ -21,3 +21,7 @@ Added per-case and macro precision@k and MRR@k to the development evaluator. Pre
 ### Evening evaluation walkthrough
 
 Added `python demo_evaluation.py`: actual portable evaluator invocation, complete snapshot equality, compact two-source/miss/false-positive records and explicit failure controls. Three new real-process test methods bring the suite to 22. CI verifies the compact output; existing ranking, evaluator, labels and full evaluation snapshot remain unchanged. [Try it and its negative control](VERIFYING_EVALUATION.md).
+
+## 13 December 2026 — evaluation input validation fix
+
+Reproduced boolean/float schema acceptance and late missing-ID failure after retrieval. Dataset object/schema/ID/case-container validation now raises ValueError before any search. Four new methods (26 total tests) include an invalid later case and actual CLI rejection without report output. All prior valid reports/demos, metrics, labels and ranking remain unchanged. [Contract and negative control](EVALUATION.md#13-december--malformed-dataset-regression).

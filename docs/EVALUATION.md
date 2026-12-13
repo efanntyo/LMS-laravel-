@@ -20,7 +20,7 @@ python demo_evaluation.py
 
 The default report matches `examples/evaluation-output.json`; CI checks exact equality. It includes corpus/dataset SHA-256 hashes and unrounded per-query metrics. Search code and vendored source are versioned by the Git commit; use that commit and `requirements.txt` together with the input hashes to reproduce the result. The original recall measurement used Python 3.12.14; the additive metric report was reproduced on 12 December with Python 3.12.16 and NumPy 2.3.5. No random number generator or network is used.
 
-Optional `--corpus` and `--dataset` accept alternative JSON files. Each case requires a unique nonempty ID, a string query and a list of distinct relevant lesson IDs. Unknown lesson IDs and invalid cutoffs fail before scoring. An empty label list marks a negative case; empty datasets fail. Missing metric groups are JSON `null`, never a fabricated perfect score.
+Optional `--corpus` and `--dataset` accept alternative JSON files. The dataset must be an object with integer `schema_version: 1` (not boolean or float), a nonblank string `dataset_id`, and a nonempty list of case objects. Valid dataset IDs are retained without trimming. All metadata and cases are validated before calling search. Each case requires a unique nonempty ID, a string query and a list of distinct relevant lesson IDs. Unknown lesson IDs and invalid cutoffs fail before scoring. An empty label list marks a negative case; empty datasets fail. Missing metric groups are JSON `null`, never a fabricated perfect score.
 
 ## Metric definitions
 
@@ -67,3 +67,20 @@ Next add independently judged held-out paraphrases, then compare a pinned embedd
 ## Inspect the result in one command
 
 The [evaluation walkthrough](VERIFYING_EVALUATION.md) runs the real CLI outside the checkout working directory, verifies the full snapshot and prints three labeled examples without modifying inputs. Three real-process test methods bring the suite to 22, including corrupted aggregate/case/hash controls and evaluator failure without false success. It adds a demonstration, not new ranking or measurement results.
+
+## 13 December — malformed dataset regression
+
+The earlier evaluator accepted JSON `true` or `1.0` as schema version 1, and a missing dataset ID failed with KeyError only after retrieval. Nonobject datasets/cases also leaked AttributeError. These now raise ValueError before any search; the real CLI exits nonzero without JSON report stdout. This validates evaluation inputs, not model quality or the separate corpus contract. Extra metadata remains permitted.
+
+Four new methods cover root/schema/identity types, case containers, validation before search (including an invalid later case), and actual CLI failures from another working directory. The suite now has 26 tests. The original valid reports and all three demo outputs remain byte-identical.
+
+A portable negative control after environment setup, from the repository root:
+
+```bash
+python -c "import json; from pathlib import Path; r=json.loads(Path('data/evaluation.json').read_text()); r['schema_version']=True; Path('invalid-evaluation.json').write_text(json.dumps(r))"
+python evaluate.py --dataset invalid-evaluation.json
+# Nonzero exit with ValueError; no evaluation report on stdout.
+python -c "from pathlib import Path; Path('invalid-evaluation.json').unlink()"
+```
+
+The synthetic temporary file is not an accepted annotation dataset and should not be committed. No labels, metric formulas, ranking behavior or upstream source changed.

@@ -12,15 +12,22 @@ def evaluate(engine, dataset, ks=(1, 3)):
     """Macro recall/precision/MRR on answerable cases; separate negative abstention."""
     if not ks or any(type(k) is not int or k < 1 for k in ks) or len(set(ks)) != len(ks):
         raise ValueError('ks must contain distinct positive integers')
-    if dataset.get('schema_version') != 1:
+    if not isinstance(dataset, dict):
+        raise ValueError('Evaluation dataset must be an object')
+    if type(dataset.get('schema_version')) is not int or dataset['schema_version'] != 1:
         raise ValueError('Unsupported evaluation schema')
-    cases = dataset.get('cases', [])
-    if not cases:
-        raise ValueError('Evaluation cases must not be empty')
+    dataset_id = dataset.get('dataset_id')
+    if not isinstance(dataset_id, str) or not dataset_id.strip():
+        raise ValueError('Dataset ID must be a nonblank string')
+    cases = dataset.get('cases')
+    if not isinstance(cases, list) or not cases:
+        raise ValueError('Evaluation cases must be a nonempty list')
     known_ids = {lesson['id'] for lesson in engine.lessons}
     seen = set()
     # Validate the entire dataset before scoring any case.
     for case in cases:
+        if not isinstance(case, dict):
+            raise ValueError('Each evaluation case must be an object')
         case_id = case.get('id')
         relevant = case.get('relevant_ids')
         if not isinstance(case_id, str) or not case_id or case_id in seen:

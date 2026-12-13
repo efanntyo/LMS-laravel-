@@ -79,7 +79,7 @@ These are measurements on 16 hand-authored development cases against five synthe
 
 ## Next steps
 
-The retriever now has a [read-only localhost HTTP adapter](docs/HTTP_SERVICE.md). After environment setup, run `python demo_service.py` for an isolated real-process health/search/citation/abstention and 400/404/405 rejection walkthrough, or `python service.py --port 8000` for manual GET requests. It verifies error payloads and stops its child process, including on failed checks. No LLM, external API key or Laravel runtime is involved. HTTP and walkthrough checks plus metric and evaluation-walkthrough tests bring the suite to 22. Ranking and labels remain unchanged; the evaluation report now also includes precision@k and MRR@k.
+The retriever now has a [read-only localhost HTTP adapter](docs/HTTP_SERVICE.md). After environment setup, run `python demo_service.py` for an isolated real-process health/search/citation/abstention and 400/404/405 rejection walkthrough, or `python service.py --port 8000` for manual GET requests. It verifies error payloads and stops its child process, including on failed checks. No LLM, external API key or Laravel runtime is involved. HTTP and walkthrough checks plus metric and evaluation-walkthrough tests bring the suite to 26. Dataset metadata and case containers are validated before search; malformed input fails without a report. Ranking and labels remain unchanged; the evaluation report includes precision@k and MRR@k.
 
 - Expand the synthetic development set and add independently judged held-out questions.
 - Compare lexical retrieval with an embedding baseline.
