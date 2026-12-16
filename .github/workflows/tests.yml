@@ -25,3 +25,7 @@ jobs:
         run: |
           python demo_evaluation.py > /tmp/lms-evaluation-demo.json
           diff -u examples/evaluation-demo-output.json /tmp/lms-evaluation-demo.json
+      - name: Verify corpus ownership and HTTP evidence snapshot
+        run: |
+          python demo_snapshot.py > /tmp/lms-snapshot-demo.json
+          diff -u examples/snapshot-demo-output.json /tmp/lms-snapshot-demo.json

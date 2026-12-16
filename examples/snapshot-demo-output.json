@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "checks_passed": true,
+  "stable_source_id": "original",
+  "stable_citation": "lesson:original",
+  "metadata_tag": "synthetic",
+  "caller_view_and_result_mutations_isolated": true,
+  "evaluation_recall_at_1": 1.0,
+  "http_matches_snapshot": true
+}

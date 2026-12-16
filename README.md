@@ -86,3 +86,7 @@ The retriever now has a [read-only localhost HTTP adapter](docs/HTTP_SERVICE.md)
 - Implement a Laravel consumer of the documented local retrieval contract after defining its authentication and deployment requirements.
 
 See [contribution guidelines](CONTRIBUTING.md) and [license notices](THIRD_PARTY_NOTICES.md).
+
+## Stable corpus snapshots
+
+Run `python demo_snapshot.py` to verify that caller/view/result mutations cannot rewrite indexed evidence, including through the local HTTP adapter and evaluator. [Reproduced defect, ownership contract and limits](docs/CORPUS_SNAPSHOT.md). The current suite has 29 methods and four walkthroughs; ranking and the prior evaluation snapshot remain unchanged.

@@ -84,3 +84,7 @@ python -c "from pathlib import Path; Path('invalid-evaluation.json').unlink()"
 ```
 
 The synthetic temporary file is not an accepted annotation dataset and should not be committed. No labels, metric formulas, ranking behavior or upstream source changed.
+
+## 16 December — stable corpus evidence
+
+The [corpus ownership fix](CORPUS_SNAPSHOT.md) prevents caller/view/result mutations from changing IDs, evidence or citations after indexing. Three regression methods bring the suite to 29; a fourth portable walkthrough includes real HTTP retrieval and evaluation. Existing valid labels, full reports, input hashes, ranking and quality metrics are unchanged. This fixes evidence consistency in reusable Python calls; independently judged held-out evaluation remains pending.
