@@ -31,6 +31,7 @@ Stop with Ctrl+C. On Windows the same Python commands work in the activated envi
 | Empty or unmatched query | 200, `{"results":[],"abstained":true}` |
 | Missing/repeated query, repeated limit or unknown parameter | 400, validation error |
 | Invalid limit or query over 1,000 decoded characters | 400, validation error |
+| Request-target rejected by URL parsing (for example, unmatched host brackets in absolute form) | 400, `{"error":"Invalid request target"}` |
 | Unknown GET path | 404, `{"error":"Route not found"}` |
 | POST | 405, `Allow: GET` |
 | Unexpected retrieval failure | 500, generic `{"error":"Retrieval failed"}` |
@@ -41,6 +42,20 @@ Results retain `id`, `title`, `text`, `score` and `citation` from `LessonSearch`
 
 ## Validation and limits
 
-Four HTTP tests run a real loopback server and check query forwarding/encoding, limits and malformed contract requests, health/routing/methods, blank-input abstention, and failure-message redaction. Two additional walkthrough failure tests keep the real child process and HTTP requests, inject an incorrect health or late rejection payload, then verify an exception, no false-success output, stopped child and removed temporary directory. The complete suite has 16 tests. CI also runs both demos and reproduces the original evaluation JSON exactly. Locally verified on Python 3.12.16/Linux and NumPy 2.3.5. Windows command syntax is documented but was not runtime-tested here.
+Four HTTP tests run a real loopback server and check query forwarding/encoding, limits and malformed contract requests, health/routing/methods, blank-input abstention, and failure-message redaction. Two additional walkthrough failure tests keep the real child process and HTTP requests, inject an incorrect health or late rejection payload, then verify an exception, no false-success output, stopped child and removed temporary directory. At that adapter increment the suite had 16 tests. The current complete suite has 31 tests and four self-checking demos; CI reproduces the full evaluation JSON and saved demo outputs exactly. Locally verified on Python 3.12.16/Linux and NumPy 2.3.5. Windows command syntax is documented but was not runtime-tested here.
 
 The standard-library HTTP server is for local synthetic demos only. No TLS, authentication, browser UI, CORS policy, rate limiting, request isolation, deployment hardening or durable storage is implemented. Other unsupported HTTP methods retain standard-library behavior. Queries travel in URLs, so use no private text; the adapter itself suppresses access logging. No new client credentials or external service is required. A future Laravel consumer still needs its own authentication, transport and error-handling design; no Laravel integration is claimed.
+
+## 19 December — malformed request-target regression
+
+The adapter now catches `ValueError` from `urlsplit()` before routing and returns HTTP 400 with `{"error":"Invalid request target"}`. Previously, absolute-form targets such as `http://[::1/search?query=x` caused an uncaught worker exception and a closed connection without an HTTP response. The whole server process did not exit; the failed request still violated the API response boundary. No query, host fragment or parser exception is echoed in the new response, and no retrieval call is made.
+
+Reproduce the acceptance and preservation checks with:
+
+```bash
+python -m unittest test_request_target -v
+```
+
+The tests send actual raw HTTP requests to a loopback server, bypassing client URL validation. Both malformed-host cases failed on the previous source; the test also captured two worker errors. With the repair, each returns generic JSON with byte-accurate Content-Length, a following health request succeeds, and no worker error is recorded. Separate positive controls retain valid absolute-form routing and literal/encoded brackets inside query values.
+
+This is a narrow parser-error repair, not a complete HTTP/URL validator or deployment-hardening claim. Standard-library behavior for other unsupported syntax/methods remains. Retrieval, corpus, labels, pinned BM25 source, evaluation report and all four prior demo outputs are unchanged. Local validation: 31 tests and four exact-output walkthroughs passed. Keep the service on loopback with synthetic queries.

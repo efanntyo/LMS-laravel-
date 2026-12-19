@@ -25,7 +25,10 @@ def create_server(engine, port=0):
             self.wfile.write(raw)
 
         def do_GET(self):
-            url = urlsplit(self.path)
+            try:
+                url = urlsplit(self.path)
+            except ValueError:
+                return self.respond(400, {'error': 'Invalid request target'})
             if url.path == '/health':
                 return self.respond(200, {'status': 'ok', 'mode': 'synthetic-retrieval'})
             if url.path != '/search':

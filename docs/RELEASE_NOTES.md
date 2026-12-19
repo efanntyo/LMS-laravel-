@@ -25,3 +25,7 @@ Added `python demo_evaluation.py`: actual portable evaluator invocation, complet
 ## 13 December 2026 — evaluation input validation fix
 
 Reproduced boolean/float schema acceptance and late missing-ID failure after retrieval. Dataset object/schema/ID/case-container validation now raises ValueError before any search. Four new methods (26 total tests) include an invalid later case and actual CLI rejection without report output. All prior valid reports/demos, metrics, labels and ranking remain unchanged. [Contract and negative control](EVALUATION.md#13-december--malformed-dataset-regression).
+
+## 19 December 2026 — request-target parser error response
+
+Fixed a reproduced URL-parsing exception that closed malformed absolute-form HTTP requests without a response. The adapter now returns generic 400 JSON before routing/search. Two real-socket methods (31 total) check invalid targets, continued health, no retrieval/worker errors and preserved valid absolute-form/bracket-query behavior. All four prior demos and the evaluation report are unchanged. This is an adapter robustness repair, not a ranking improvement, complete URL validator or production-service release. [Reproduce](HTTP_SERVICE.md#19-december--malformed-request-target-regression).
