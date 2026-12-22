@@ -42,7 +42,7 @@ Results retain `id`, `title`, `text`, `score` and `citation` from `LessonSearch`
 
 ## Validation and limits
 
-Four HTTP tests run a real loopback server and check query forwarding/encoding, limits and malformed contract requests, health/routing/methods, blank-input abstention, and failure-message redaction. Two additional walkthrough failure tests keep the real child process and HTTP requests, inject an incorrect health or late rejection payload, then verify an exception, no false-success output, stopped child and removed temporary directory. At that adapter increment the suite had 16 tests. The current complete suite has 31 tests and four self-checking demos; CI reproduces the full evaluation JSON and saved demo outputs exactly. Locally verified on Python 3.12.16/Linux and NumPy 2.3.5. Windows command syntax is documented but was not runtime-tested here.
+Four HTTP tests run a real loopback server and check query forwarding/encoding, limits and malformed contract requests, health/routing/methods, blank-input abstention, and failure-message redaction. Two additional walkthrough failure tests keep the real child process and HTTP requests, inject an incorrect health or late rejection payload, then verify an exception, no false-success output, stopped child and removed temporary directory. At that adapter increment the suite had 16 tests. The current complete suite has 34 tests and four self-checking demos; CI reproduces the full evaluation JSON and saved demo outputs exactly. Locally verified on Python 3.12.16/Linux and NumPy 2.3.5. Windows command syntax is documented but was not runtime-tested here.
 
 The standard-library HTTP server is for local synthetic demos only. No TLS, authentication, browser UI, CORS policy, rate limiting, request isolation, deployment hardening or durable storage is implemented. Other unsupported HTTP methods retain standard-library behavior. Queries travel in URLs, so use no private text; the adapter itself suppresses access logging. No new client credentials or external service is required. A future Laravel consumer still needs its own authentication, transport and error-handling design; no Laravel integration is claimed.
 
@@ -59,3 +59,16 @@ python -m unittest test_request_target -v
 The tests send actual raw HTTP requests to a loopback server, bypassing client URL validation. Both malformed-host cases failed on the previous source; the test also captured two worker errors. With the repair, each returns generic JSON with byte-accurate Content-Length, a following health request succeeds, and no worker error is recorded. Separate positive controls retain valid absolute-form routing and literal/encoded brackets inside query values.
 
 This is a narrow parser-error repair, not a complete HTTP/URL validator or deployment-hardening claim. Standard-library behavior for other unsupported syntax/methods remains. Retrieval, corpus, labels, pinned BM25 source, evaluation report and all four prior demo outputs are unchanged. Local validation: 31 tests and four exact-output walkthroughs passed. Keep the service on loopback with synthetic queries.
+
+
+## 22 December — strict query UTF-8 decoding
+
+Percent-decoded query keys and values now use strict UTF-8 decoding. Invalid bytes return **400** with `{"error":"Invalid query encoding"}` before retrieval. Previously `%FF`, truncated `%C3`, overlong `%C0%AF` and encoded surrogate `%ED%A0%80` were silently replaced and passed to the engine, potentially changing the requested query. A valid prefix/suffix does not make invalid bytes acceptable.
+
+```sh
+python -m unittest test_query_encoding -v
+```
+
+Three real-HTTP methods cover malformed values/keys/limit/unknown or duplicate parameters, no engine invocation on rejection, continued health and successful subsequent requests, valid Japanese/emoji/accented text and U+FFFD, reserved characters, empty query, literal percent text encoded by the client, and the existing 1,000/1,001 decoded-character boundary. Responses retain JSON content type and byte-accurate Content-Length. Two methods failed on unchanged baseline `4c99618` (10 assertions/subtests); the valid-input method already passed.
+
+This is a narrow decoded-byte repair. Malformed percent spelling such as `%ZZ` remains literal text under the standard-library parser; it is not a new strict URL grammar or Unicode normalization policy. Blank values, repeated-key rules, limits and the ASCII-only retrieval tokenizer retain their previous behavior. Rejection diagnostics do not echo the query or decoder exception. All synthetic corpus/labels, pinned BM25 source/notices, ranking, saved evaluation and four prior complete demo outputs remain unchanged. No multilingual retrieval, authentication or deployment-readiness claim.

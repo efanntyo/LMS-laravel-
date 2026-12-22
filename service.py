@@ -33,7 +33,10 @@ def create_server(engine, port=0):
                 return self.respond(200, {'status': 'ok', 'mode': 'synthetic-retrieval'})
             if url.path != '/search':
                 return self.respond(404, {'error': 'Route not found'})
-            params = parse_qs(url.query, keep_blank_values=True)
+            try:
+                params = parse_qs(url.query, keep_blank_values=True, errors='strict')
+            except UnicodeDecodeError:
+                return self.respond(400, {'error': 'Invalid query encoding'})
             if (set(params) - {'query', 'limit'} or len(params.get('query', [])) != 1
                     or len(params.get('limit', ['3'])) != 1):
                 return self.respond(400, {'error': 'Provide one query and at most one limit'})

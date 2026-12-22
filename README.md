@@ -89,8 +89,10 @@ See [contribution guidelines](CONTRIBUTING.md) and [license notices](THIRD_PARTY
 
 ## Stable corpus snapshots
 
-Run `python demo_snapshot.py` to verify that caller/view/result mutations cannot rewrite indexed evidence, including through the local HTTP adapter and evaluator. [Reproduced defect, ownership contract and limits](docs/CORPUS_SNAPSHOT.md). The current suite has 29 methods and four walkthroughs; ranking and the prior evaluation snapshot remain unchanged.
+Run `python demo_snapshot.py` to verify that caller/view/result mutations cannot rewrite indexed evidence, including through the local HTTP adapter and evaluator. [Reproduced defect, ownership contract and limits](docs/CORPUS_SNAPSHOT.md). At that increment the suite had 29 methods and four walkthroughs; ranking and the prior evaluation snapshot remain unchanged.
 
 ## Malformed HTTP target handling
 
-The local adapter now returns generic 400 JSON when its URL parser rejects a request target, rather than closing the connection after a worker exception. [Raw-HTTP reproduction, positive controls and exact scope](docs/HTTP_SERVICE.md#19-december--malformed-request-target-regression). The current suite has 31 tests/four demos; existing retrieval rankings and evaluation results are unchanged.
+The local adapter now returns generic 400 JSON when its URL parser rejects a request target, rather than closing the connection after a worker exception. [Raw-HTTP reproduction, positive controls and exact scope](docs/HTTP_SERVICE.md#19-december--malformed-request-target-regression). The current suite has 34 tests/four demos; existing retrieval rankings and evaluation results are unchanged.
+
+The HTTP adapter also rejects invalid UTF-8 query bytes before retrieval while retaining valid Unicode and URL-decoding behavior. [Reproduced defect, three HTTP controls and exact boundary](docs/HTTP_SERVICE.md#22-december--strict-query-utf-8-decoding). The suite now contains 34 tests/four walkthroughs.
