@@ -1,0 +1,83 @@
+{
+  "synthetic": true,
+  "checks_passed": true,
+  "rejected": [
+    {
+      "path": "/search?query=%FF",
+      "status": 400
+    },
+    {
+      "path": "/search?query=%C3",
+      "status": 400
+    },
+    {
+      "path": "/search?query=%C0%AF",
+      "status": 400
+    },
+    {
+      "path": "/search?query=%ED%A0%80",
+      "status": 400
+    },
+    {
+      "path": "/search?query=valid%FFsuffix",
+      "status": 400
+    },
+    {
+      "path": "/search?%FF=x",
+      "status": 400
+    },
+    {
+      "path": "/search?query=x&limit=%FF",
+      "status": 400
+    },
+    {
+      "path": "/search?query=x&other=%C3",
+      "status": 400
+    },
+    {
+      "path": "/search?query=x&query=%FF",
+      "status": 400
+    }
+  ],
+  "accepted": [
+    {
+      "query": "HTTP 409 capacity",
+      "status": 200,
+      "ids": [
+        "api-validation"
+      ],
+      "abstained": false
+    },
+    {
+      "query": "astronomy \u65e5\u672c\u8a9e \ud83d\ude00 \ufffd",
+      "status": 200,
+      "ids": [],
+      "abstained": true
+    },
+    {
+      "query": "%FF",
+      "status": 200,
+      "ids": [],
+      "abstained": true
+    },
+    {
+      "query": "%ZZ",
+      "status": 200,
+      "ids": [],
+      "abstained": true
+    },
+    {
+      "query": "",
+      "status": 200,
+      "ids": [],
+      "abstained": true
+    }
+  ],
+  "decoded_length_controls": {
+    "1000": 200,
+    "1001": 400
+  },
+  "health_checked_before_and_after": true,
+  "service_stopped": true,
+  "temporary_directory_removed": true
+}

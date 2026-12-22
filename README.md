@@ -93,6 +93,8 @@ Run `python demo_snapshot.py` to verify that caller/view/result mutations cannot
 
 ## Malformed HTTP target handling
 
-The local adapter now returns generic 400 JSON when its URL parser rejects a request target, rather than closing the connection after a worker exception. [Raw-HTTP reproduction, positive controls and exact scope](docs/HTTP_SERVICE.md#19-december--malformed-request-target-regression). The current suite has 34 tests/four demos; existing retrieval rankings and evaluation results are unchanged.
+The local adapter now returns generic 400 JSON when its URL parser rejects a request target, rather than closing the connection after a worker exception. [Raw-HTTP reproduction, positive controls and exact scope](docs/HTTP_SERVICE.md#19-december--malformed-request-target-regression). The current suite has 37 tests/five demos; existing retrieval rankings and evaluation results are unchanged.
 
-The HTTP adapter also rejects invalid UTF-8 query bytes before retrieval while retaining valid Unicode and URL-decoding behavior. [Reproduced defect, three HTTP controls and exact boundary](docs/HTTP_SERVICE.md#22-december--strict-query-utf-8-decoding). The suite now contains 34 tests/four walkthroughs.
+The HTTP adapter also rejects invalid UTF-8 query bytes before retrieval while retaining valid Unicode and URL-decoding behavior. [Reproduced defect, three HTTP controls and exact boundary](docs/HTTP_SERVICE.md#22-december--strict-query-utf-8-decoding). The suite now contains 37 tests/five walkthroughs.
+
+Try `python demo_query_encoding.py` for the [portable real-service encoding walkthrough](docs/QUERY_ENCODING_DEMO.md), including complete output, continued retrieval after rejected input and actual child-cleanup controls.

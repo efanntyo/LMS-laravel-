@@ -29,3 +29,7 @@ jobs:
         run: |
           python demo_snapshot.py > /tmp/lms-snapshot-demo.json
           diff -u examples/snapshot-demo-output.json /tmp/lms-snapshot-demo.json
+      - name: Verify portable real-service query-encoding walkthrough
+        run: |
+          python demo_query_encoding.py > /tmp/lms-query-encoding-demo.json
+          diff -u examples/query-encoding-demo-output.json /tmp/lms-query-encoding-demo.json
