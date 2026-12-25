@@ -11,9 +11,23 @@ def tokenize(text):
 
 class LessonSearch:
     def __init__(self, lessons):
-        self._lessons = deepcopy(list(lessons))
+        if isinstance(lessons, (str, bytes, dict)):
+            raise ValueError("Corpus must be an iterable of lesson objects")
+        try:
+            records = list(lessons)
+        except TypeError as error:
+            raise ValueError("Corpus must be an iterable of lesson objects") from error
+        self._lessons = deepcopy(records)
         if not self._lessons:
             raise ValueError("Provide at least one lesson")
+        # Validate every record before tokenization or building the index.
+        for item in self._lessons:
+            if not isinstance(item, dict):
+                raise ValueError("Each lesson must be an object")
+            if not isinstance(item.get('id'), str) or not item['id'].strip():
+                raise ValueError("Lesson IDs must be nonblank strings")
+            if not isinstance(item.get('title'), str) or not isinstance(item.get('text'), str):
+                raise ValueError("Lesson title and text must be strings")
         ids = [item['id'] for item in self._lessons]
         if len(set(ids)) != len(ids):
             raise ValueError("Lesson IDs must be unique")

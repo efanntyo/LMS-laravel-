@@ -1,5 +1,9 @@
 # Development milestones
 
+## 25 December 2026 — corpus validation before indexing
+
+Required lesson object/field types and nonblank string IDs are now checked before tokenization/index construction. Reproduced numeric IDs previously constructed successfully but failed later during citation attachment; blank IDs produced unusable citation suffixes. Four controls bring the suite to 41 methods, including a real invalid-corpus service startup rejection and retained iterable/Unicode-ID/metadata behavior. Five walkthroughs and complete development evaluation output remain unchanged. No ranking, corpus/label, dependency, upstream source or HTTP route changes. [Contract, reproduction and limitations](CORPUS_VALIDATION.md). This is a bounded Python prototype fix, not a complete LMS release.
+
 ## 30 November 2026 — labeled lexical evaluation
 
 Added a reproducible evaluation command, 16 synthetic labeled cases, macro recall@k, separate negative-query abstention, input hashes and committed per-case output. Added four metric/validation tests and CI snapshot reproduction. The measured baseline exposes semantic misses and false-positive lexical matches; search behavior and upstream source are unchanged.
